@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STACK DIGITAL | Building Beyond Limits</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #1677ff;
+  --blue-light: #55a5ff;
+  --black: #05070b;
+  --surface: #0b1018;
+  --surface2: #101722;
+  --white: #f4f8ff;
+  --ice: #c5d5e8;
+  --muted: #8392a6;
+  --border: rgba(255,255,255,0.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* NAVIGATION */
+
+header {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,7,11,0.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  max-width: 1200px;
+  margin: auto;
+  height: 76px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+}
+
+.brand-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.brand-name span {
+  color: var(--blue-light);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--blue-light);
+}
+
+.nav-cta {
+  background: var(--blue);
+  padding: 12px 18px;
+  border-radius: 8px;
+  color: white !important;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  min-height: 670px;
+  display: flex;
+  align-items: center;
+  padding: 100px 8%;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  right: -180px;
+  top: -100px;
+  background: radial-gradient(circle, rgba(22,119,255,0.16), transparent 68%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue-light);
+  margin-bottom: 26px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 25px;
+  height: 1px;
+  background: var(--blue);
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -4px;
+}
+
+.highlight {
+  color: var(--blue-light);
+}
+
+.hero-description {
+  margin-top: 26px;
+  max-width: 490px;
+  line-height: 1.8;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 23px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 0 25px rgba(22,119,255,0.2);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #368bff;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  border: 1px solid var(--border);
+  color: var(--white);
+  background: transparent;
+}
+
+.btn-secondary:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+/* HERO GRAPHIC */
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 380px;
+}
+
+.orbit {
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(22,119,255,0.22);
+  border-radius: 50%;
+  position: absolute;
+  animation: rotate 18s linear infinite;
+}
+
+.orbit.two {
+  width: 230px;
+  height: 230px;
+  border-color: rgba(255,255,255,0.12);
+  animation-direction: reverse;
+}
+
+.orbit.three {
+  width: 360px;
+  height: 360px;
+  border-style: dashed;
+  border-color: rgba(22,119,255,0.14);
+}
+
+.orbit::after {
+  content: "";
+  position: absolute;
+  top: 18%;
+  left: 9%;
+  width: 9px;
+  height: 9px;
+  background: var(--blue-light);
+  border-radius: 50%;
+  box-shadow: 0 0 18px var(--blue);
+}
+
+.hero-symbol {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 140px;
+  font-weight: 700;
+  color: var(--blue);
+  text-shadow: 0 0 60px rgba(22,119,255,0.3);
+  z-index: 2;
+}
+
+.hero-symbol span {
+  color: var(--white);
+}
+
+.floating-tag {
+  position: absolute;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  background: #0b1018;
+  border-radius: 8px;
+  font-size: 11px;
+  color: var(--ice);
+  z-index: 3;
+}
+
+.tag-top {
+  top: 35px;
+  right: 0;
+}
+
+.tag-bottom {
+  bottom: 30px;
+  left: 0;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* STATS */
+
+.stats {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 35px 8%;
+}
+
+.stats-inner {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  gap: 20px;
+}
+
+.stat h2 {
+  font-size: 26px;
+  color: var(--blue-light);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.stat p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* SECTIONS */
+
+.content-section {
+  padding: 100px 8%;
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section-heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -2px;
+  margin-bottom: 15px;
+}
+
+.section-sub {
+  color: var(--muted);
+  max-width: 550px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* SERVICES */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 50px;
+}
+
+.service-card {
+  padding: 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  border-color: rgba(22,119,255,0.5);
+  transform: translateY(-5px);
+}
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(22,119,255,0.12);
+  display: grid;
+  place-items: center;
+  color: var(--blue-light);
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+
+.service-card h3 {
+  font-size: 17px;
+  margin-bottom: 13px;
+}
+
+.service-card p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+/* PROJECTS */
+
+.projects {
+  background: var(--surface);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 50px;
+}
+
+.project-card {
+  overflow: hidden;
+  background: var(--black);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: 0.3s;
+}
+
+.project-card:hover {
+  border-color: rgba(22,119,255,0.4);
+  transform: translateY(-3px);
+}
+
+.project-preview {
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(22,119,255,0.22), transparent 70%),
+    #0b1018;
+}
+
+.preview-window {
+  width: 80%;
+  height: 175px;
+  background: #080d14;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  transform: translateY(15px);
+}
+
+.preview-dots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.preview-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.preview-line {
+  height: 6px;
+  border-radius: 5px;
+  background: rgba(22,119,255,0.35);
+  margin-bottom: 9px;
+  width: 70%;
+}
+
+.preview-line.short {
+  width: 40%;
+  background: rgba(255,255,255,0.15);
+}
+
+.preview-boxes {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.preview-boxes span {
+  flex: 1;
+  height: 45px;
+  background: rgba(22,119,255,0.1);
+  border: 1px solid rgba(22,119,255,0.2);
+  border-radius: 5px;
+}
+
+.project-info {
+  padding: 24px;
+}
+
+.project-category {
+  color: var(--blue-light);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.project-info h3 {
+  font-size: 18px;
+  margin: 12px 0;
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.project-status {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 6px 10px;
+  border: 1px solid rgba(22,119,255,0.3);
+  border-radius: 30px;
+  color: var(--blue-light);
+  font-size: 10px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.about-graphic {
+  min-height: 340px;
+  background:
+    radial-gradient(circle, rgba(22,119,255,0.15), transparent 65%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.big-logo {
+  font-size: 100px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  color: var(--blue);
+  text-shadow: 0 0 40px rgba(22,119,255,0.4);
+}
+
+.about-text p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 20px;
+}
+
+/* CONTACT */
+
+.contact {
+  padding: 80px 8%;
+  text-align: center;
+  background: var(--surface);
+}
+
+.contact-inner {
+  max-width: 850px;
+  margin: auto;
+  padding: 60px 30px;
+  border: 1px solid rgba(22,119,255,0.2);
+  background: radial-gradient(circle at top, rgba(22,119,255,0.12), transparent 65%);
+  border-radius: 20px;
+}
+
+.contact h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(34px, 5vw, 55px);
+  letter-spacing: -2px;
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 20px auto 30px;
+  max-width: 500px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px 8%;
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-inner p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-brand {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.footer-brand span {
+  color: var(--blue-light);
+}
+
+/* PROJECT FORM MODAL */
+
+.project-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0,0,0,0.82);
+  backdrop-filter: blur(12px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.project-modal.active {
+  display: flex;
+}
+
+.project-modal-box {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #0b1018;
+  border: 1px solid rgba(22,119,255,0.3);
+  border-radius: 16px;
+  padding: 30px;
+  position: relative;
+  box-shadow: 0 0 50px rgba(22,119,255,0.1);
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.project-modal-box h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.modal-description {
+  color: #8392a6;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+#projectForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#projectForm label {
+  font-size: 12px;
+  color: #c5d5e8;
+  margin-top: 8px;
+}
+
+#projectForm input,
+#projectForm select,
+#projectForm textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: #05070b;
+  border-radius: 8px;
+  color: #f4f8ff;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+}
+
+#projectForm input:focus,
+#projectForm select:focus,
+#projectForm textarea:focus {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22,119,255,0.1);
+}
+
+#projectForm select option {
+  background: #0b1018;
+  color: white;
+}
+
+#projectForm textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.submit-btn {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  margin-top: 15px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:850px) {
+  .hero {
+    padding-top: 75px;
+    padding-bottom: 60px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .hero-visual {
+    min-height: 350px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+}
+
+@media(max-width:600px) {
+  nav {
+    height: 65px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    background: #080c12;
+    border-bottom: 1px solid var(--border);
+    padding: 20px 7%;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    padding: 12px 0;
+  }
+
+  .nav-cta {
+    display: inline-block;
+    text-align: center;
+  }
+
+  .hero h1 {
+    letter-spacing: -2.5px;
+  }
+
+  .hero-visual {
+    min-height: 320px;
+  }
+
+  .orbit {
+    width: 240px;
+    height: 240px;
+  }
+
+  .orbit.two {
+    width: 180px;
+    height: 180px;
+  }
+
+  .orbit.three {
+    width: 285px;
+    height: 285px;
+  }
+
+  .hero-symbol {
+    font-size: 110px;
+  }
+
+  .content-section {
+    padding: 70px 7%;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .contact-inner {
+    padding: 40px 20px;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .project-modal-box {
+    padding: 24px 18px;
+  }
+
+  .project-modal-box h2 {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+<nav>
+
+<a href="#home" class="brand">
+<svg class="brand-logo" viewBox="0 0 100 100" fill="none">
+  <ellipse cx="50" cy="50" rx="43" ry="20"
+    transform="rotate(-35 50 50)"
+    stroke="#1677ff" stroke-width="2"/>
+  <path d="M36 24 H22 V43 H37
+           M64 76 H78 V57 H63"
+    stroke="#55a5ff" stroke-width="7"
+    stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 26 L38 74"
+    stroke="#f4f8ff" stroke-width="7"
+    stroke-linecap="round"/>
+  <circle cx="13" cy="35" r="4" fill="#55a5ff"/>
+</svg>
+
+<div class="brand-name">STACK <span>DIGITAL</span></div>
+</a>
+
+<button class="menu-btn" id="menuBtn" type="button">☰</button>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact" class="nav-cta">Let's Talk ↗</a></li>
+</ul>
+
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-grid">
+
+<div class="hero-content">
+<div class="eyebrow">Independent digital studio</div>
+
+<h1>
+Building<br>
+<span class="highlight">Beyond</span><br>
+Limits.
+</h1>
+
+<p class="hero-description">
+We turn ideas into digital experiences.
+From websites to intelligent software,
+STACK DIGITAL builds technology that
+moves businesses forward.
+</p>
+
+<div class="hero-actions">
+<a href="#projects" class="btn btn-primary">Explore Our Work ↗</a>
+
+<button class="btn btn-secondary" id="startProjectBtn" type="button">
+Start a Project ↗
+</button>
+</div>
+</div>
+
+<div class="hero-visual">
+<div class="orbit three"></div>
+<div class="orbit"></div>
+<div class="orbit two"></div>
+
+<div class="hero-symbol">
+<span>&lt;</span>S<span>&gt;</span>
+</div>
+
+<div class="floating-tag tag-top">✦ Creative Technology</div>
+<div class="floating-tag tag-bottom">&lt;/&gt; Digital Innovation</div>
+</div>
+
+</div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+<div class="stats-inner">
+<div class="stat">
+<h2>Web</h2>
+<p>Modern web experiences</p>
+</div>
+<div class="stat">
+<h2>Code</h2>
+<p>Purpose-driven development</p>
+</div>
+<div class="stat">
+<h2>Ideas</h2>
+<p>From concept to reality</p>
+</div>
+</div>
+</div>
+
+<!-- SERVICES -->
+<section class="content-section" id="services">
+<div class="section-inner">
+<div class="eyebrow">What we do</div>
+<h2 class="section-heading">Technology meets creativity.</h2>
+<p class="section-sub">
+We create practical digital solutions that help
+businesses, brands and people stand out.
+</p>
+
+<div class="services-grid">
+
+<div class="service-card">
+<div class="service-icon">⌘</div>
+<h3>Web Development</h3>
+<p>Responsive, fast and modern websites designed to give your business a strong online presence.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">&lt;/&gt;</div>
+<h3>Software Solutions</h3>
+<p>Custom digital tools and systems designed to solve everyday business problems and improve productivity.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">✳</div>
+<h3>UI/UX Design</h3>
+<p>Clean interfaces and thoughtful user experiences that make technology simple and enjoyable to use.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">◈</div>
+<h3>Brand Identity</h3>
+<p>Digital-first branding, visual systems and design that make your business memorable.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">⌁</div>
+<h3>Digital Solutions</h3>
+<p>We transform manual processes into streamlined digital experiences built around your needs.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">↗</div>
+<h3>Tech Consultation</h3>
+<p>Helping individuals and businesses choose the right digital tools and strategies to grow.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section class="content-section projects" id="projects">
+<div class="section-inner">
+<div class="eyebrow">Selected work</div>
+<h2 class="section-heading">Ideas in progress.</h2>
+<p class="section-sub">
+A look at concepts, experiments and digital solutions we're developing.
+</p>
+
+<div class="project-grid">
+
+<div class="project-card">
+<div class="project-preview">
+<div class="preview-window">
+<div class="preview-dots"><span></span><span></span><span></span></div>
+<div class="preview-line"></div>
+<div class="preview-line short"></div>
+<div class="preview-boxes"><span></span><span></span><span></span></div>
+</div>
+</div>
+
+<div class="project-info">
+<div class="project-category">Education Technology</div>
+<h3>School Portal System</h3>
+<p>A school digital platform concept for online admissions, student records and termly result checking.</p>
+<span class="project-status">Concept Project</span>
+</div>
+</div>
+
+<div class="project-card">
+<div class="project-preview">
+<div class="preview-window">
+<div class="preview-dots"><span></span><span></span><span></span></div>
+<div class="preview-line" style="width:50%"></div>
+<div class="preview-line short" style="width:85%"></div>
+<div class="preview-line" style="width:65%"></div>
+<div class="preview-boxes"><span></span><span></span></div>
+</div>
+</div>
+
+<div class="project-info">
+<div class="project-category">Web Design</div>
+<h3>Business Website</h3>
+<p>A modern business website concept focused on professional branding, user experience and mobile design.</p>
+<span class="project-status">Design Concept</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="content-section" id="about">
+<div class="section-inner about-grid">
+
+<div class="about-graphic">
+<div class="big-logo">&lt; S &gt;</div>
+</div>
+
+<div class="about-text">
+<div class="eyebrow">Who we are</div>
+<h2 class="section-heading">We believe in the power of technology.</h2>
+
+<p>STACK DIGITAL is an independent digital brand focused on building modern websites, software solutions and creative digital experiences.</p>
+
+<p>Our approach is simple: understand the p
